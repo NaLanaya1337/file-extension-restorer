@@ -1,0 +1,74 @@
+/* Собственное оформление проекта. Внешние темы, изображения и шрифты не используются. */
+.root {
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-text-fill: #293247;
+    -fx-accent: #5268cf;
+    -fx-focus-color: #5268cf;
+    -fx-faint-focus-color: rgba(82, 104, 207, 0.14);
+    -fx-background-color: #f5f6fa;
+}
+.label { -fx-text-fill: #293247; }
+.app-root { -fx-background-color: #f5f6fa; }
+.eyebrow { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #5268cf; }
+.page-title { -fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #252e43; }
+.muted { -fx-text-fill: #7d8697; -fx-line-spacing: 4px; }
+.section-label { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8891a2; }
+.drop-zone {
+    -fx-background-color: #eef1fa;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: #bdc7e6;
+    -fx-border-style: segments(7, 5);
+    -fx-border-width: 1.5;
+}
+.drop-active { -fx-background-color: #e2e8fc; -fx-border-color: #5268cf; }
+.drop-title { -fx-font-size: 17px; -fx-font-weight: bold; }
+.icon-background { -fx-background-color: #e1e7fa; -fx-background-radius: 22; }
+.file-icon { -fx-fill: transparent; -fx-stroke: #6178c5; -fx-stroke-width: 2.2; }
+.button { -fx-cursor: hand; -fx-padding: 12 19; -fx-background-radius: 9; -fx-font-weight: bold; }
+.primary-button { -fx-background-color: #5268cf; -fx-text-fill: white; }
+.primary-button:hover { -fx-background-color: #4459bd; }
+.primary-button:pressed { -fx-background-color: #364ca9; }
+.secondary-button { -fx-background-color: #e6eaf5; -fx-text-fill: #465a98; }
+.secondary-button:hover { -fx-background-color: #d9e0f2; }
+.text-button { -fx-background-color: transparent; -fx-text-fill: #788298; -fx-padding: 6 0; }
+.text-button:hover { -fx-text-fill: #5268cf; -fx-underline: true; }
+.button:focused { -fx-border-color: #8b9cde; -fx-border-radius: 9; -fx-border-width: 2; -fx-border-insets: -3; }
+.button:disabled { -fx-opacity: 0.55; }
+.field-label { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #65718b; }
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #dfe4ef;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 12;
+    -fx-prompt-text-fill: #a0a7b8;
+    -fx-font-size: 11px;
+}
+.text-field:focused { -fx-border-color: #5268cf; }
+.formats { -fx-font-size: 11px; -fx-text-fill: #939bad; -fx-line-spacing: 6; }
+.result-panel { -fx-background-color: white; -fx-background-radius: 16; }
+.result-scroll, .result-scroll > .viewport { -fx-background-color: white; -fx-background-radius: 16; }
+.result-scroll { -fx-border-color: #e2e6f0; -fx-border-radius: 16; -fx-padding: 1; }
+.result-scroll .scroll-bar:vertical { -fx-background-color: transparent; -fx-pref-width: 8; }
+.result-scroll .scroll-bar .thumb { -fx-background-color: #d3d9e7; -fx-background-radius: 6; }
+.result-title { -fx-font-size: 20px; -fx-font-weight: bold; }
+.badge-success { -fx-text-fill: #176b52; -fx-background-color: #e5f4ea; -fx-padding: 7 10; -fx-background-radius: 7; -fx-font-size: 10px; }
+.badge-warning { -fx-text-fill: #936421; -fx-background-color: #fcf1d9; -fx-padding: 7 10; -fx-background-radius: 7; -fx-font-size: 10px; }
+.type-description { -fx-font-size: 15px; -fx-line-spacing: 6; -fx-text-fill: #4a5773; }
+.notice { -fx-font-size: 11px; -fx-text-fill: #8a7551; -fx-line-spacing: 4; }
+.target-name { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #4e64b7; }
+.combo-box { -fx-background-color: #f3f5fa; -fx-border-color: #dfe4ef; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5; }
+.combo-box .list-cell { -fx-font-size: 12px; }
+.combo-box-popup .list-cell:filled:selected, .combo-box-popup .list-cell:filled:hover { -fx-background-color: #e6ebfb; -fx-text-fill: #4e64b7; }
+.feedback { -fx-text-fill: #687b9c; -fx-font-size: 12px; }
+.feedback-error { -fx-text-fill: #b64c37; }
+.footer { -fx-font-size: 10px; -fx-text-fill: #9da5b3; -fx-line-spacing: 3; }
+.progress-indicator { -fx-progress-color: #5268cf; }
+.dialog-pane { -fx-background-color: #f5f6fa; -fx-padding: 15; }
+.dialog-pane:header .header-panel { -fx-background-color: #e9edf7; }
+.dialog-pane .button { -fx-background-color: #e4e9f6; -fx-text-fill: #465a98; }
+
+.app-scroll, .app-scroll > .viewport { -fx-background-color: #f5f6fa; -fx-padding: 0; }
+.app-scroll > .scroll-bar { -fx-background-color: #eff1f7; }

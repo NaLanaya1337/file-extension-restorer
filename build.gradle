@@ -1,0 +1,103 @@
+plugins {
+    id 'application'
+}
+
+group = 'ru.lysov'
+version = '1.1.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+application {
+    mainClass = 'ru.lysov.fileextension.Launcher'
+}
+
+String osName = System.getProperty('os.name').toLowerCase()
+String architecture = System.getProperty('os.arch')
+String defaultPlatform = osName.contains('win') ? 'win' : osName.contains('mac') ? 'mac' : 'linux'
+if (architecture == 'aarch64') {
+    defaultPlatform += '-aarch64'
+}
+String javafxPlatform = providers.gradleProperty('javafxPlatform').getOrElse(defaultPlatform)
+String javafxVersion = '21.0.13.1'
+
+dependencies {
+    ['base', 'graphics', 'controls'].each { module ->
+        implementation("org.openjfx:javafx-${module}:${javafxVersion}:${javafxPlatform}") {
+            transitive = false
+        }
+    }
+    implementation 'org.apache.logging.log4j:log4j-api:2.25.3'
+    implementation 'org.apache.logging.log4j:log4j-core:2.25.3'
+    testImplementation platform('org.junit:junit-bom:5.14.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+test {
+    useJUnitPlatform()
+}
+
+run {
+    standardInput = System.in
+}
+
+javadoc {
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.memberLevel = JavadocMemberLevel.PRIVATE
+    options.addBooleanOption('Xdoclint:all', true)
+}
+
+jar {
+    archiveClassifier = "gui-${javafxPlatform}"
+    manifest {
+        attributes 'Main-Class': application.mainClass.get(), 'Multi-Release': 'true'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from {
+        configurations.runtimeClasspath.collect { zipTree(it) }
+    }
+    exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', 'module-info.class'
+}
+
+tasks.register('consoleJar', Jar) {
+    archiveClassifier = 'console'
+    from(sourceSets.main.output) {
+        exclude '**/GuiApplication*', '**/Launcher*', 'application.css'
+    }
+    from {
+        configurations.runtimeClasspath.findAll { !it.name.startsWith('javafx-') }.collect { zipTree(it) }
+    }
+    manifest {
+        attributes 'Main-Class': 'ru.lysov.fileextension.ConsoleApplication', 'Multi-Release': 'true'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', 'module-info.class'
+}
+
+test {
+    useJUnitPlatform { excludeTags 'gui' }
+}
+tasks.register('guiTest', Test) {
+    description = 'Проверяет графическое окно на доступном дисплее'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform { includeTags 'gui' }
+    systemProperty 'javafx.cachedir', layout.buildDirectory.dir('javafx-cache').get().asFile.absolutePath
+    systemProperty 'gui.evidence.dir', layout.projectDirectory.dir('docs/screenshots').asFile.absolutePath
+    systemProperty 'prism.order', 'sw'
+}
